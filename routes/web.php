@@ -25,15 +25,11 @@ Route::prefix('perpus')->group(function () {
         Route::post('/logout', [PerpusAuthController::class, 'logout']);
 
         Route::get('/kelola-buku', function () {
-            return "<h1>Halaman Kelola Koleksi Buku</h1>
-                    <p>Halo Pustakawan! Anda memiliki akses penuh mengelola katalog dan stok buku.</p>
-                    <a href='/perpus/dashboard'>&laquo; Kembali ke Dashboard</a>";
+            return view('perpus_kelola_buku');
         })->middleware('role:pustakawan');
 
         Route::get('/pinjam-buku', function () {
-            return "<h1>Halaman Peminjaman Buku</h1>
-                    <p>Halo Anggota! Silakan pilih buku yang ingin Anda pinjam semester ini.</p>
-                    <a href='/perpus/dashboard'>&laquo; Kembali ke Dashboard</a>";
+            return view('perpus_pinjam_buku');
         })->middleware('role:anggota');
     });
 
