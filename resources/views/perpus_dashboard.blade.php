@@ -39,6 +39,7 @@
     <div class="menu-box">
         <h4>Menu Lainnya:</h4>
         <a href="{{ url('/perpus/katalog-api') }}" class="btn btn-api">📚 Katalog API Buku (P15)</a>
+        <a href="{{ url('/laporan') }}" class="btn" style="background:#8e44ad">📊 Laporan Buku (P17)</a>
         <a href="{{ url('/bengkel') }}" class="btn btn-bengkel">🔧 Bengkel QA (P16)</a>
     </div>
 

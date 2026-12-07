@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\ServisBengkelController;
 use Illuminate\Support\Facades\Route;
@@ -47,4 +48,13 @@ Route::prefix('perpus')->group(function () {
 Route::prefix('bengkel')->group(function () {
     Route::get('/', [ServisBengkelController::class, 'index']);
     Route::get('/tagihan/{kode}', [ServisBengkelController::class, 'hitungTagihan']);
+});
+
+// ============================================================
+// TUGAS P17 — Laporan Katalog Buku (terhubung ke data P15)
+// ============================================================
+Route::prefix('laporan')->group(function () {
+    Route::get('/',      [LaporanController::class, 'index']);
+    Route::get('/pdf',   [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
