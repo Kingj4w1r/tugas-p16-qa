@@ -95,7 +95,7 @@
 
     <!-- Toolbar -->
     <div class="toolbar no-print">
-        <form method="GET" action="{{ url('/laporan') }}">
+        <form method="GET" action="{{ url('/perpus/laporan') }}">
             <label><b>Filter Status Stok:</b></label>
             <select name="status">
                 @foreach (['Semua','Stok Banyak','Stok Terbatas','Habis'] as $opt)
@@ -107,9 +107,9 @@
             <button type="submit" class="btn btn-filter">🔍 Terapkan</button>
         </form>
         <div class="toolbar-buttons">
-            <a href="{{ url('/laporan/pdf?status='.$status.'&mode=stream') }}" target="_blank" class="btn btn-preview">👁 Preview PDF</a>
-            <a href="{{ url('/laporan/pdf?status='.$status.'&mode=download') }}" class="btn btn-pdf">⬇ Download PDF</a>
-            <a href="{{ url('/laporan/excel?status='.$status) }}" class="btn btn-excel">📊 Export Excel</a>
+            <a href="{{ url('/perpus/laporan/pdf?status='.$status.'&mode=stream') }}" target="_blank" class="btn btn-preview">👁 Preview PDF</a>
+            <a href="{{ url('/perpus/laporan/pdf?status='.$status.'&mode=download') }}" class="btn btn-pdf">⬇ Download PDF</a>
+            <a href="{{ url('/perpus/laporan/excel?status='.$status) }}" class="btn btn-excel">📊 Export Excel</a>
             <button onclick="window.print()" class="btn btn-print">🖨 Cetak</button>
         </div>
     </div>

@@ -82,7 +82,6 @@ class LaporanController extends Controller
         $buku      = $this->ambilDataBuku($status);
         $ringkasan = $this->hitungRingkasan($buku);
         $namaFile  = 'Laporan-Katalog-Buku-'.$status.'-'.date('Ymd').'.csv';
-
         return response()->streamDownload(function () use ($buku, $ringkasan) {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF"); // UTF-8 BOM
