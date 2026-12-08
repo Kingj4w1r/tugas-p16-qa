@@ -2,25 +2,31 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>404 - Data Servis Tidak Ditemukan</title>
+    <title>404 — Halaman Tidak Ditemukan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; text-align: center; padding-top: 80px; color: #333; }
-        .card { max-width: 500px; margin: auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #e74c3c; }
-        h1 { font-size: 64px; margin: 0; color: #e74c3c; }
-        .detail { background: #fdf2e9; color: #d35400; padding: 10px; border-radius: 6px; font-weight: bold; margin: 15px 0; }
-        .btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #2c3e50; color: white; text-decoration: none; border-radius: 6px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#0f172a,#1e1b4b); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { background: white; border-radius: 20px; padding: 48px 40px; text-align: center; max-width: 480px; width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,.4); }
+        .num { font-size: 90px; font-weight: 800; background: linear-gradient(135deg,#6366f1,#8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        h2  { font-size: 20px; font-weight: 700; color: #0f172a; margin: 12px 0 8px; }
+        .msg { background: #fff1f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin: 16px 0 24px; text-align: left; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #6366f1; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px; }
+        .btn:hover { background: #4f46e5; }
     </style>
 </head>
 <body>
 <div class="card">
-    <h1>404</h1>
-    <h3>Data Transaksi / Kode Servis Tidak Ditemukan</h3>
-    @if ($exception->getMessage())
-        <div class="detail">{{ $exception->getMessage() }}</div>
-    @else
-        <p>Halaman yang Anda cari tidak tersedia di sistem bengkel.</p>
+    <div class="num">404</div>
+    <h2>Halaman Tidak Ditemukan</h2>
+    <p style="color:#94a3b8;font-size:13px">Halaman atau data yang kamu cari tidak tersedia.</p>
+    @if($exception->getMessage())
+        <div class="msg">⚠️ {{ $exception->getMessage() }}</div>
     @endif
-    <a href="{{ url('/bengkel') }}" class="btn">&laquo; Kembali ke Sistem Bengkel</a>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:8px">
+        <a href="{{ url('/perpus/dashboard') }}" class="btn">🏠 Dashboard Perpustakaan</a>
+        <a href="{{ url('/bengkel') }}" class="btn" style="background:#0f172a">🔧 Bengkel</a>
+    </div>
 </div>
 </body>
 </html>
